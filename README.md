@@ -23,18 +23,18 @@ While Umbraco already features a property editor for picking a date (or date and
 The Umbraco 17 version of this package is only available via [NuGet](https://www.nuget.org/packages/Limbo.Umbraco.Time). To install the package, you can use either .NET CLI:
 
 ```
-dotnet add package Limbo.Umbraco.Time --version 17.0.0-alpha003
+dotnet add package Limbo.Umbraco.Time --version 17.0.0-alpha004
 ```
 
 or the NuGet Package Manager:
 
 ```
-Install-Package Limbo.Umbraco.Time -Version 17.0.0-alpha003
+Install-Package Limbo.Umbraco.Time -Version 17.0.0-alpha004
 ```
 
 ### Other versions of Umbraco
 
-- [**`v13/main`**](https://github.com/abjerner/Limbo.Umbraco.Time/tree/v13/main) Umbraco 13
+- ~~[**`v13/main`**](https://github.com/abjerner/Limbo.Umbraco.Time/tree/v13/main) Umbraco 13~~ <sub title="Umbraco 13 has reached end-of-life"><sup>(EOL)</sup></sub>
 - ~~[**`v10/main`**](https://github.com/abjerner/Limbo.Umbraco.Time/tree/v10/main) Umbraco 10, 11 and 12~~ <sub title="Umbraco 10, 11 and 12 have reached end-of-life"><sup>(EOL)</sup></sub>
 
 
