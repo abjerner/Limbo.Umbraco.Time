@@ -1,11 +1,14 @@
 using System;
+using System.Data.SqlTypes;
 using Limbo.Umbraco.Time.Models.TimeZones;
 using Limbo.Umbraco.Time.Providers;
 using Skybrud.Essentials.Time;
+using Skybrud.Essentials.Time.Iso8601;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors;
 using Umbraco.Extensions;
 
+#pragma warning disable IDE0066
 #pragma warning disable 1591
 
 namespace Limbo.Umbraco.Time.PropertyEditors.DateTime;
@@ -33,7 +36,28 @@ public class DateTimeValueConverter : PropertyValueConverterBase {
     }
 
     public override object? ConvertSourceToIntermediate(IPublishedElement owner, IPublishedPropertyType propertyType, object? source, bool preview) {
-        return source;
+
+        switch (source) {
+
+            // Just return right away for null values
+            case null:
+                return null;
+
+            // If the property is part of a block, "source" will be a string
+            // value that we need to parse manually
+            case string str:
+                return Iso8601Utils.Parse(str).DateTime;
+
+            // If the property is part of a content, media or member node, the value will already be an instance of DateTime, so we can just return it right away
+            case System.DateTime dt:
+                return dt;
+
+            // This shouldn't happen. If it does, we can just return the value "as-is"
+            default:
+                return source;
+
+        }
+
     }
 
     public override object? ConvertIntermediateToObject(IPublishedElement owner, IPublishedPropertyType propertyType, PropertyCacheLevel referenceCacheLevel, object? inter, bool preview) {
@@ -69,6 +93,24 @@ public class DateTimeValueConverter : PropertyValueConverterBase {
             _ => typeof(EssentialsTime)
         };
 
+    }
+
+
+
+    /// <summary>
+    /// Gets the default property value based on the specified <paramref name="config"/>.
+    /// </summary>
+    /// <param name="config">The configuration of the property editor.</param>
+    /// <returns>The default value, or <see langword="null"/> if the configuration supports nullable values.</returns>
+    public virtual object? GetDefaultValue(DateTimeConfiguration config) {
+        if (config.IsNullable) return null;
+        return config.ValueType switch {
+            "DateTime" => System.DateTime.MinValue,
+            "DateTimeOffset" => DateTimeOffset.MinValue,
+            "EssentialsDate" => EssentialsDate.MinValue,
+            "EssentialsTime" => EssentialsTime.MinValue,
+            _ => EssentialsTime.MinValue
+        };
     }
 
     private TimeZoneInfo GetTimeZoneInfo(DateTimeConfiguration? config) {

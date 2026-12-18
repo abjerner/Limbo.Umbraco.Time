@@ -9,4 +9,5 @@
     <File Path="Limbo.Umbraco.Time.sln.DotSettings" />
   </Folder>
   <Project Path="Limbo.Umbraco.Time/Limbo.Umbraco.Time.csproj" />
+  <Project Path="TestProject1/TestProject1.csproj" Id="da94d353-f526-471d-9035-1ecb18a31973" />
 </Solution>
